@@ -1,0 +1,252 @@
+{
+  "name": "Curso N8N",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "222fd05a-54a3-48e9-952e-5a8ffbc3a2e4",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        480
+      ],
+      "id": "f1d1cf49-73bc-4106-b70f-ffec03b2a0c9",
+      "name": "Webhook",
+      "webhookId": "222fd05a-54a3-48e9-952e-5a8ffbc3a2e4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cad8581c-7707-429a-a773-c40ddf684fda",
+              "name": "Nombre",
+              "value": "={{ $json.query.dato1 }}",
+              "type": "string"
+            },
+            {
+              "id": "cc379a99-ec1f-4b0c-a873-8a248cc80925",
+              "name": "Productos",
+              "value": "={{ $json.query.dato2 }}",
+              "type": "string"
+            },
+            {
+              "id": "4b2001d8-f7eb-4f8e-ba8b-689a129e90b2",
+              "name": "Cantidad",
+              "value": "={{ $json.query.dato3 }}",
+              "type": "string"
+            },
+            {
+              "id": "2b838e7c-9e25-4eaa-a216-c9e162a83698",
+              "name": "Total",
+              "value": "={{ $json.query.dato4 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        480
+      ],
+      "id": "73f93bfc-304a-4731-995f-04a292d9c548",
+      "name": "Ordenador de Datos"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1bhurE7Kr9KnELdVWWLXbf454OeUUKFNTRA90beLecyw",
+          "mode": "list",
+          "cachedResultName": "Curso N8N",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bhurE7Kr9KnELdVWWLXbf454OeUUKFNTRA90beLecyw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 682476408,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bhurE7Kr9KnELdVWWLXbf454OeUUKFNTRA90beLecyw/edit#gid=682476408"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $json.Nombre }}",
+            "Productos": "={{ $json.Productos }}",
+            "Cantidad ": "={{ $json.Cantidad }}",
+            "Total": "={{ $json.Total }}"
+          },
+          "matchingColumns": [
+            "Nombre"
+          ],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Productos",
+              "displayName": "Productos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cantidad ",
+              "displayName": "Cantidad ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total",
+              "displayName": "Total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        480
+      ],
+      "id": "04e9fd74-bfd0-4004-b0c1-746e0e22bbf9",
+      "name": "Almacenan de Pedidos",
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rKLIGGXxaNG02asa",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "eeljonaswtfyt@gmail.com",
+        "subject": "Pedido Nuevo 🥐",
+        "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Nuevo Pedido - Panadería</title>\n    <style>\n        /* Base Reset */\n        body, p, h1, h2, h3, h4, table, td {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #F6F3EF;\n            color: #4A3E3D;\n            line-height: 1.6;\n            padding: 30px 10px;\n        }\n\n        /* Container Card */\n        .card {\n            max-width: 580px;\n            margin: 0 auto;\n            background-color: #FFFFFF;\n            border-radius: 16px;\n            overflow: hidden;\n            box-shadow: 0 8px 24px rgba(139, 90, 43, 0.08);\n            border: 1px solid #EFE6DD;\n        }\n\n        /* Header Style */\n        .header {\n            background-color: #C86D51;\n            background-image: linear-gradient(135deg, #D97A5C 0%, #B3583C 100%);\n            padding: 35px 25px;\n            text-align: center;\n            color: #FFFFFF;\n        }\n        .header-icon {\n            font-size: 32px;\n            margin-bottom: 8px;\n            display: inline-block;\n        }\n        .header h1 {\n            font-size: 24px;\n            font-weight: 700;\n            letter-spacing: -0.5px;\n            margin-bottom: 6px;\n        }\n        .header p {\n            font-size: 14px;\n            opacity: 0.92;\n        }\n\n        /* Body Content */\n        .content {\n            padding: 30px 25px;\n        }\n        .welcome-text {\n            font-size: 16px;\n            color: #3B2F2F;\n            margin-bottom: 20px;\n        }\n\n        /* Variables Summary Table */\n        .details-card {\n            background-color: #FAF6F0;\n            border-radius: 12px;\n            padding: 20px;\n            border: 1px solid #EFE5D8;\n            margin-bottom: 25px;\n        }\n        .details-title {\n            font-size: 13px;\n            font-weight: 700;\n            text-transform: uppercase;\n            letter-spacing: 0.8px;\n            color: #9E6B55;\n            margin-bottom: 14px;\n            border-bottom: 1px solid #E5D6C5;\n            padding-bottom: 6px;\n        }\n        \n        .item-row {\n            width: 100%;\n            margin-bottom: 10px;\n        }\n        .item-row:last-child {\n            margin-bottom: 0;\n        }\n        .item-label {\n            font-size: 13px;\n            color: #7D6B60;\n            font-weight: 600;\n            width: 35%;\n            vertical-align: top;\n            padding: 4px 0;\n        }\n        .item-value {\n            font-size: 15px;\n            color: #2C221E;\n            font-weight: 600;\n            padding: 4px 0;\n        }\n\n        /* Highlight Total Box */\n        .total-box {\n            background: linear-gradient(135deg, #FFF9F3 0%, #FDF2E7 100%);\n            border: 1.5px dashed #D97A5C;\n            border-radius: 12px;\n            padding: 16px 20px;\n            text-align: center;\n            margin-bottom: 25px;\n        }\n        .total-label {\n            font-size: 12px;\n            text-transform: uppercase;\n            letter-spacing: 1px;\n            color: #8C5B4A;\n            font-weight: bold;\n        }\n        .total-amount {\n            font-size: 26px;\n            color: #B3583C;\n            font-weight: 800;\n            margin-top: 2px;\n        }\n\n        /* Footer */\n        .footer {\n            background-color: #FAF6F0;\n            padding: 20px;\n            text-align: center;\n            font-size: 12px;\n            color: #8C7C75;\n            border-top: 1px solid #EFE6DD;\n        }\n        .footer strong {\n            color: #5A4A43;\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"card\">\n        <!-- Header -->\n        <div class=\"header\">\n            <div class=\"header-icon\">🥐</div>\n            <h1>¡Nuevo Pedido Recibido!</h1>\n            <p>Notificación de confirmación de compra</p>\n        </div>\n\n        <!-- Body -->\n        <div class=\"content\">\n            <p class=\"welcome-text\">\n                ¡Hola! Se ha registrado una nueva orden en el sistema con los siguientes datos:\n            </p>\n\n            <!-- Order Details Grid -->\n            <div class=\"details-card\">\n                <div class=\"details-title\">Resumen del Pedido</div>\n                \n                <table class=\"item-row\">\n                    <tr>\n                        <td class=\"item-label\">Cliente:</td>\n                        <td class=\"item-value\">{{ $json.Nombre }}</td>\n                    </tr>\n                    <tr>\n                        <td class=\"item-label\">Producto:</td>\n                        <td class=\"item-value\">{{ $json.Productos }}</td>\n                    </tr>\n                    <tr>\n                        <td class=\"item-label\">Cantidad:</td>\n                        <td class=\"item-value\">{{ $json['Cantidad '] }}</td>\n                    </tr>\n                </table>\n            </div>\n\n            <!-- Total Amount Highlight -->\n            <div class=\"total-box\">\n                <div class=\"total-label\">Total de la Factura</div>\n                <div class=\"total-amount\">{{ $json.Total }}</div>\n            </div>\n        </div>\n\n        <!-- Footer -->\n        <div class=\"footer\">\n            <p><strong>Panadería Artesanal</strong> • Sistema de Notificaciones Automáticas</p>\n            <p style=\"margin-top: 4px;\">Este correo se generó automáticamente al procesar la compra.</p>\n        </div>\n    </div>\n\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        384
+      ],
+      "id": "d9116422-c3a8-4a1c-8242-7ce7c8268c4d",
+      "name": "Pedidos Correctos",
+      "webhookId": "19817cf5-2764-4774-ab0a-8b5d33a9e873",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1ViKPWLiITZv88v1",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "eeljonaswtfyt@gmail.com",
+        "subject": "Error ❌",
+        "message": "<!DOCTYPE html> <html lang=\"es\"> <head>     <meta charset=\"UTF-8\">     <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">     <title>Alerta: Fallo en Automatización</title>     <style>         /* Base Reset */         body, p, h1, h2, h3, h4, table, td {             margin: 0;             padding: 0;             box-sizing: border-box;         }         body {             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;             background-color: #0F172A; /* Slate muy oscuro para ambiente tech/alerta */             color: #E2E8F0;             line-height: 1.6;             padding: 40px 10px;         }          /* Main Container Card */         .card {             max-width: 600px;             margin: 0 auto;             background-color: #1E293B; /* Card fondo oscuro elegante */             border-radius: 16px;             overflow: hidden;             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);             border: 1px solid #334155;         }          /* Header Style - Alert Theme */         .header {             background-color: #991B1B;             background-image: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);             padding: 35px 25px;             text-align: center;             color: #FFFFFF;         }         .status-badge {             display: inline-block;             background-color: rgba(0, 0, 0, 0.35);             color: #FCA5A5;             border: 1px solid rgba(252, 165, 165, 0.3);             padding: 5px 14px;             border-radius: 20px;             font-size: 12px;             font-weight: 700;             letter-spacing: 1.2px;             text-transform: uppercase;             margin-bottom: 12px;         }         .header-icon {             font-size: 38px;             margin-bottom: 8px;             display: block;         }         .header h1 {             font-size: 24px;             font-weight: 700;             letter-spacing: -0.5px;             margin-bottom: 6px;         }         .header p {             font-size: 14px;             color: #FEE2E2;             opacity: 0.9;         }          /* Body Content */         .content {             padding: 35px 30px;         }         .alert-intro {             font-size: 16px;             color: #F1F5F9;             margin-bottom: 25px;         }          /* Diagnostic Box */         .diag-box {             background-color: #0F172A;             border-radius: 12px;             padding: 20px;             border-left: 4px solid #EF4444;             margin-bottom: 25px;         }         .diag-title {             font-size: 13px;             font-weight: 700;             text-transform: uppercase;             letter-spacing: 0.8px;             color: #FCA5A5;             margin-bottom: 12px;         }                  .diag-table {             width: 100%;         }         .diag-table td {             padding: 6px 0;             font-size: 14px;         }         .diag-label {             color: #94A3B8;             font-weight: 600;             width: 35%;         }         .diag-value {             color: #F8FAFC;             font-weight: 500;             font-family: 'Courier New', Courier, monospace;         }          /* Action Callout */         .action-box {             background-color: rgba(239, 68, 68, 0.1);             border: 1px solid rgba(239, 68, 68, 0.25);             border-radius: 12px;             padding: 18px;             text-align: center;             margin-bottom: 30px;         }         .action-box p {             font-size: 14px;             color: #FCA5A5;             font-weight: 500;         }          /* Button CTA */         .btn-container {             text-align: center;             margin-bottom: 10px;         }         .btn {             display: inline-block;             background-color: #DC2626;             color: #FFFFFF !important;             text-decoration: none;             padding: 14px 30px;             border-radius: 8px;             font-weight: 700;             font-size: 14px;             letter-spacing: 0.3px;             box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);             transition: all 0.2s ease;         }          /* Footer */         .footer {             background-color: #0F172A;             padding: 25px;             text-align: center;             font-size: 12px;             color: #64748B;             border-top: 1px solid #334155;         }         .footer strong {             color: #94A3B8;         }     </style> </head> <body>      <div class=\"card\">         <!-- Header Alert -->         <div class=\"header\">             <span class=\"status-badge\">⚡ Error de Ejecución</span>             <span class=\"header-icon\">⚠️</span>             <h1>¡El flujo de automatización ha fallado!</h1>             <p>Se ha detectado una interrupción en la ejecución del workflow</p>         </div>          <!-- Body -->         <div class=\"content\">             <p class=\"alert-intro\">                 Hola Dev, el sistema de monitoreo detectó una falla crítica durante la ejecución del flujo de automatización. La tarea no pudo completarse con éxito.             </p>              <!-- Diagnostic Information Box -->             <div class=\"diag-box\">                 <div class=\"diag-title\">📌 Diagnóstico del Sistema</div>                 <table class=\"diag-table\">                     <tr>                         <td class=\"diag-label\">Estado:</td>                         <td class=\"diag-value\" style=\"color: #EF4444; font-weight: bold;\">FAILED / ERROR</td>                     </tr>                     <tr>                         <td class=\"diag-label\">Impacto:</td>                         <td class=\"diag-value\">Ejecución detenida</td>                     </tr>                     <tr>                         <td class=\"diag-label\">Requerimiento:</td>                         <td class=\"diag-value\">Revisión manual requerida</td>                     </tr>                 </table>             </div>              <!-- Action Box -->             <div class=\"action-box\">                 <p>🛠️ Por favor ingresa a tu panel de automatización (n8n / servidor) para inspeccionar los logs del nodo que falló y reintentar la ejecución.</p>             </div>              <!-- CTA Button -->             <div class=\"btn-container\">                 <a href=\"#\" class=\"btn\">Abrir Panel de Automatizaciones</a>             </div>         </div>          <!-- Footer -->         <div class=\"footer\">             <p><strong>System Monitor & Automation Alert</strong></p>             <p style=\"margin-top: 4px;\">Notificación automática enviada inmediatamente tras la falla del flujo.</p>         </div>     </div>  </body> </html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        576
+      ],
+      "id": "f8850c12-3137-4379-bdda-2bf348e17c1b",
+      "name": "Errores",
+      "webhookId": "3299f5c3-c6ee-4de6-ad69-c728792c6d72",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1ViKPWLiITZv88v1",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Ordenador de Datos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ordenador de Datos": {
+      "main": [
+        [
+          {
+            "node": "Almacenan de Pedidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Almacenan de Pedidos": {
+      "main": [
+        [
+          {
+            "node": "Pedidos Correctos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Errores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8ba5a47a-60fd-42b9-b042-64a16514fff7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4cf9b9c7c320fdc07288f53ef5849ee63a655b969484e00e9b39f475a1963fe2"
+  },
+  "id": "QWigz1DM4d8nQ6Wp",
+  "tags": []
+}
